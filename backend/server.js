@@ -5,8 +5,10 @@ const {Connection} = require("./config/mongodb")
 const cookieParser = require("cookie-parser")
 const cors = require("cors")
 
+const frontendOrigin = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "")
+
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: frontendOrigin,
     credentials: true
 }))
 app.use(express.json())
